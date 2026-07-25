@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - AUTOPILOT_DB_PATH=/data/usage.db
+      - AUTOPILOT_LOG_LEVEL=INFO
+    volumes:
+      - ./data:/data
+      - ./configs:/app/configs
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    depends_on:
+      - api
+    environment:
+      - AUTOPILOT_DB_PATH=/data/usage.db
+      - AUTOPILOT_LOG_LEVEL=INFO
+    volumes:
+      - ./data:/data
+      - ./configs:/app/configs
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    environment:
+      - AUTOPILOT_DB_PATH=/data/usage.db
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
