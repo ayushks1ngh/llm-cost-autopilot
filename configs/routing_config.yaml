@@ -1,0 +1,37 @@
+# Tier-to-model routing map
+# Tiers: 1 (simple), 2 (moderate), 3 (complex)
+
+routing:
+  tier_1:
+    primary:
+      provider: anthropic
+      model_id: claude-haiku-3-5-20241022
+    fallback:
+      provider: openai
+      model_id: gpt-4o-mini
+    local:
+      provider: ollama
+      model_id: llama3.2:3b
+
+  tier_2:
+    primary:
+      provider: openai
+      model_id: gpt-4o-mini
+    fallback:
+      provider: anthropic
+      model_id: claude-sonnet-4-20250514
+
+  tier_3:
+    primary:
+      provider: openai
+      model_id: gpt-4o
+    fallback:
+      provider: anthropic
+      model_id: claude-sonnet-4-20250514
+
+# Quality verification: which model to use as judge per tier
+verification:
+  judge_model:
+    provider: openai
+    model_id: gpt-4o
+  quality_threshold: 0.8  # minimum agreement score (0-1)

@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "provider": "openai",
+      "model_id": "gpt-4o",
+      "input_price_per_1k": 0.0025,
+      "output_price_per_1k": 0.01
+    },
+    {
+      "provider": "openai",
+      "model_id": "gpt-4o-mini",
+      "input_price_per_1k": 0.00015,
+      "output_price_per_1k": 0.0006
+    },
+    {
+      "provider": "anthropic",
+      "model_id": "claude-sonnet-4-20250514",
+      "input_price_per_1k": 0.003,
+      "output_price_per_1k": 0.015,
+      "cache_write_price_per_1k": 0.00375,
+      "cache_read_price_per_1k": 0.0003
+    },
+    {
+      "provider": "anthropic",
+      "model_id": "claude-haiku-3-5-20241022",
+      "input_price_per_1k": 0.0008,
+      "output_price_per_1k": 0.004,
+      "cache_write_price_per_1k": 0.001,
+      "cache_read_price_per_1k": 0.00008
+    },
+    {
+      "provider": "ollama",
+      "model_id": "llama3.2:3b",
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0
+    }
+  ]
+}
