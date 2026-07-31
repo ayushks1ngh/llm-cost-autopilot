@@ -58,9 +58,7 @@ class QualityVerifier:
             "agreement": score >= 0.8,
         }
 
-    async def _llm_as_judge(
-        self, task_type: str, original: str, reference: str
-    ) -> float:
+    async def _llm_as_judge(self, task_type: str, original: str, reference: str) -> float:
         high_models = self._registry.by_quality(QualityTier.HIGH)
         judge = high_models[0] if high_models else self._registry.list()[0]
         prompt = JUDGE_PROMPT.format(

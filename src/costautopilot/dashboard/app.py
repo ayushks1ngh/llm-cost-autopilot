@@ -53,10 +53,9 @@ estimated_gpt4o_cost = 0.0
 if gpt4o and total_cost > 0 and total_tokens > 0:
     avg_input_ratio = 0.6
     avg_output_ratio = 0.4
-    estimated_gpt4o_cost = (
-        (total_tokens * avg_input_ratio / 1000) * gpt4o.input_price_per_1k
-        + (total_tokens * avg_output_ratio / 1000) * gpt4o.output_price_per_1k
-    )
+    estimated_gpt4o_cost = (total_tokens * avg_input_ratio / 1000) * gpt4o.input_price_per_1k + (
+        total_tokens * avg_output_ratio / 1000
+    ) * gpt4o.output_price_per_1k
 
 savings = max(0, estimated_gpt4o_cost - total_cost)
 reduction_pct = round((savings / estimated_gpt4o_cost * 100) if estimated_gpt4o_cost > 0 else 0, 1)
@@ -69,7 +68,9 @@ with col2:
 with col3:
     st.metric("Avg Latency", f"{summary['avg_latency_ms']:.0f}ms")
 with col4:
-    st.metric("Avg Quality", f"{summary['avg_quality']:.2f}/1.0" if summary['avg_quality'] else "N/A")
+    st.metric(
+        "Avg Quality", f"{summary['avg_quality']:.2f}/1.0" if summary["avg_quality"] else "N/A"
+    )
 
 st.markdown("---")
 
@@ -95,7 +96,9 @@ with chart_col1:
     if routing_dist:
         df = pd.DataFrame(routing_dist)
         fig = px.pie(
-            df, values="count", names="model",
+            df,
+            values="count",
+            names="model",
             title="Requests by Model",
             color_discrete_sequence=px.colors.qualifier.Pastel,
         )
@@ -109,7 +112,9 @@ with chart_col2:
     if quality_dist:
         df = pd.DataFrame(quality_dist)
         fig = px.bar(
-            df, x="score", y="count",
+            df,
+            x="score",
+            y="count",
             title="Quality Scores (0.0-1.0)",
             labels={"score": "Quality Score", "count": "Count"},
             color="count",
@@ -123,7 +128,9 @@ st.subheader("Cost Breakdown by Model")
 if routing_dist:
     df_cost = pd.DataFrame(routing_dist)
     fig_cost = px.bar(
-        df_cost, x="model", y="total_cost",
+        df_cost,
+        x="model",
+        y="total_cost",
         title="Total Cost per Model",
         labels={"total_cost": "Cost ($)", "model": "Model"},
         color="total_cost",
@@ -135,12 +142,16 @@ else:
 
 st.subheader("Estimated vs Actual Cost")
 if total_cost > 0 and estimated_gpt4o_cost > 0:
-    df_compare = pd.DataFrame({
-        "Scenario": ["GPT-4o (all requests)", "Autopilot (routed)"],
-        "Cost": [estimated_gpt4o_cost, total_cost],
-    })
+    df_compare = pd.DataFrame(
+        {
+            "Scenario": ["GPT-4o (all requests)", "Autopilot (routed)"],
+            "Cost": [estimated_gpt4o_cost, total_cost],
+        }
+    )
     fig_compare = px.bar(
-        df_compare, x="Scenario", y="Cost",
+        df_compare,
+        x="Scenario",
+        y="Cost",
         title=f"You saved ${savings:.4f} ({reduction_pct}%)",
         labels={"Cost": "Cost ($)", "Scenario": ""},
         color="Scenario",

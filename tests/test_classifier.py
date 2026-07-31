@@ -36,9 +36,15 @@ def test_classifier_predict_before_train() -> None:
 
 def test_classifier_save_load(tmp_path) -> None:
     prompts = [
-        "Simple question?", "What is 2+2?", "Who is president?",
-        "Summarize this.", "Classify this review.", "Analyze sentiment.",
-        "Design complex system.", "Architecture design.", "Security plan.",
+        "Simple question?",
+        "What is 2+2?",
+        "Who is president?",
+        "Summarize this.",
+        "Classify this review.",
+        "Analyze sentiment.",
+        "Design complex system.",
+        "Architecture design.",
+        "Security plan.",
     ]
     labels = [1, 1, 1, 2, 2, 2, 3, 3, 3]
 
@@ -58,9 +64,15 @@ def test_classifier_save_load(tmp_path) -> None:
 
 def test_classifier_predict_proba() -> None:
     prompts = [
-        "Simple question?", "What is 2+2?", "Extract the email.",
-        "Summarize this.", "Classify this review.", "Analyze sentiment.",
-        "Design complex system.", "Architecture plan.", "Security strategy.",
+        "Simple question?",
+        "What is 2+2?",
+        "Extract the email.",
+        "Summarize this.",
+        "Classify this review.",
+        "Analyze sentiment.",
+        "Design complex system.",
+        "Architecture plan.",
+        "Security strategy.",
     ]
     labels = [1, 1, 1, 2, 2, 2, 3, 3, 3]
 
@@ -74,9 +86,12 @@ def test_classifier_predict_proba() -> None:
 
 def test_feature_importance() -> None:
     prompts = [
-        "What is 2+2?", "What is the capital?",
-        "Summarize this: important text here.", "Classify this review.",
-        "Design a complete architecture for a distributed system.", "Design a security plan.",
+        "What is 2+2?",
+        "What is the capital?",
+        "Summarize this: important text here.",
+        "Classify this review.",
+        "Design a complete architecture for a distributed system.",
+        "Design a security plan.",
     ]
     labels = [1, 1, 2, 2, 3, 3]
 

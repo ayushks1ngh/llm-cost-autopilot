@@ -81,6 +81,7 @@ def send(
     model: str = typer.Option("gpt-4o-mini", "--model", "-m", help="Model ID"),
 ) -> None:
     """Send a prompt directly to a specific model."""
+
     async def _send() -> None:
         registry = ModelRegistry()
         model_config = registry.get(provider, model)
@@ -130,9 +131,7 @@ def stats(
         dist_table.add_column("Count", style="green")
         dist_table.add_column("Total Cost", style="yellow")
         for entry in routing_dist:
-            dist_table.add_row(
-                entry["model"], str(entry["count"]), f"${entry['total_cost']:.4f}"
-            )
+            dist_table.add_row(entry["model"], str(entry["count"]), f"${entry['total_cost']:.4f}")
         console.print(dist_table)
 
 

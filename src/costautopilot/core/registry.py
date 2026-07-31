@@ -29,11 +29,50 @@ class ModelConfig:
 
 
 _DEFAULT_PRICING: list[dict] = [
-    {"provider": "openai", "model_id": "gpt-4o", "input_price_per_1k": 0.0025, "output_price_per_1k": 0.01, "avg_latency_ms": 1200, "quality_tier": "high"},
-    {"provider": "openai", "model_id": "gpt-4o-mini", "input_price_per_1k": 0.00015, "output_price_per_1k": 0.0006, "avg_latency_ms": 800, "quality_tier": "medium"},
-    {"provider": "anthropic", "model_id": "claude-sonnet-4-20250514", "input_price_per_1k": 0.003, "output_price_per_1k": 0.015, "cache_write_price_per_1k": 0.00375, "cache_read_price_per_1k": 0.0003, "avg_latency_ms": 1500, "quality_tier": "high"},
-    {"provider": "anthropic", "model_id": "claude-haiku-3-5-20241022", "input_price_per_1k": 0.0008, "output_price_per_1k": 0.004, "cache_write_price_per_1k": 0.001, "cache_read_price_per_1k": 0.00008, "avg_latency_ms": 600, "quality_tier": "low"},
-    {"provider": "ollama", "model_id": "llama3.2:3b", "input_price_per_1k": 0.0, "output_price_per_1k": 0.0, "avg_latency_ms": 2000, "quality_tier": "low"},
+    {
+        "provider": "openai",
+        "model_id": "gpt-4o",
+        "input_price_per_1k": 0.0025,
+        "output_price_per_1k": 0.01,
+        "avg_latency_ms": 1200,
+        "quality_tier": "high",
+    },
+    {
+        "provider": "openai",
+        "model_id": "gpt-4o-mini",
+        "input_price_per_1k": 0.00015,
+        "output_price_per_1k": 0.0006,
+        "avg_latency_ms": 800,
+        "quality_tier": "medium",
+    },
+    {
+        "provider": "anthropic",
+        "model_id": "claude-sonnet-4-20250514",
+        "input_price_per_1k": 0.003,
+        "output_price_per_1k": 0.015,
+        "cache_write_price_per_1k": 0.00375,
+        "cache_read_price_per_1k": 0.0003,
+        "avg_latency_ms": 1500,
+        "quality_tier": "high",
+    },
+    {
+        "provider": "anthropic",
+        "model_id": "claude-haiku-3-5-20241022",
+        "input_price_per_1k": 0.0008,
+        "output_price_per_1k": 0.004,
+        "cache_write_price_per_1k": 0.001,
+        "cache_read_price_per_1k": 0.00008,
+        "avg_latency_ms": 600,
+        "quality_tier": "low",
+    },
+    {
+        "provider": "ollama",
+        "model_id": "llama3.2:3b",
+        "input_price_per_1k": 0.0,
+        "output_price_per_1k": 0.0,
+        "avg_latency_ms": 2000,
+        "quality_tier": "low",
+    },
 ]
 
 
@@ -96,6 +135,7 @@ class ModelRegistry:
     def cheapest(self) -> ModelConfig | None:
         def cost_key(m: ModelConfig) -> float:
             return m.input_price_per_1k + m.output_price_per_1k
+
         return min(self._models.values(), key=cost_key) if self._models else None
 
     def add(self, model: ModelConfig) -> None:

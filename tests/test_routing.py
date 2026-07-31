@@ -18,7 +18,14 @@ def test_router_selects_model() -> None:
 
     classifier = ComplexityClassifier()
     classifier.train(
-        ["Simple question?", "What is 2+2?", "Summarize this article.", "Classify this text.", "Design a complex architecture.", "Security plan needed."],
+        [
+            "Simple question?",
+            "What is 2+2?",
+            "Summarize this article.",
+            "Classify this text.",
+            "Design a complex architecture.",
+            "Security plan needed.",
+        ],
         [1, 1, 2, 2, 3, 3],
     )
     registry = ModelRegistry()
@@ -36,7 +43,14 @@ def test_router_classify() -> None:
 
     classifier = ComplexityClassifier()
     classifier.train(
-        ["Simple math question?", "What is 2+2?", "Summarize this text.", "Classify this review.", "Design a distributed system architecture.", "Security incident plan."],
+        [
+            "Simple math question?",
+            "What is 2+2?",
+            "Summarize this text.",
+            "Classify this review.",
+            "Design a distributed system architecture.",
+            "Security incident plan.",
+        ],
         [1, 1, 2, 2, 3, 3],
     )
     registry = ModelRegistry()

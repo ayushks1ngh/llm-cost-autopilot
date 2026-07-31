@@ -37,8 +37,10 @@ def test_registry_cheapest() -> None:
 def test_registry_add_remove() -> None:
     registry = ModelRegistry()
     custom = ModelConfig(
-        provider="test", model_id="test-model",
-        input_price_per_1k=0.0, output_price_per_1k=0.0,
+        provider="test",
+        model_id="test-model",
+        input_price_per_1k=0.0,
+        output_price_per_1k=0.0,
         quality_tier=QualityTier.MEDIUM,
     )
     registry.add(custom)
@@ -49,8 +51,10 @@ def test_registry_add_remove() -> None:
 
 def test_model_config_frozen() -> None:
     config = ModelConfig(
-        provider="openai", model_id="gpt-4o",
-        input_price_per_1k=0.01, output_price_per_1k=0.03,
+        provider="openai",
+        model_id="gpt-4o",
+        input_price_per_1k=0.01,
+        output_price_per_1k=0.03,
     )
     assert config.provider == "openai"
     assert config.input_price_per_1k == 0.01

@@ -81,7 +81,11 @@ class RequestRepository:
                 cutoff = datetime.now(UTC) - timedelta(days=days)
                 q = q.filter(RequestLog.timestamp >= cutoff)
             return [
-                {"model": row.routed_model, "count": row.count, "total_cost": round(row.total_cost or 0, 6)}
+                {
+                    "model": row.routed_model,
+                    "count": row.count,
+                    "total_cost": round(row.total_cost or 0, 6),
+                }
                 for row in q.all()
             ]
 

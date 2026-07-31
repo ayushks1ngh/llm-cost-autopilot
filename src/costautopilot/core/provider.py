@@ -30,10 +30,9 @@ def _validate_api_keys(model: ModelConfig) -> None:
 
 
 def _calculate_cost(model: ModelConfig, input_tokens: int, output_tokens: int) -> float:
-    cost = (
-        (input_tokens / 1000) * model.input_price_per_1k
-        + (output_tokens / 1000) * model.output_price_per_1k
-    )
+    cost = (input_tokens / 1000) * model.input_price_per_1k + (
+        output_tokens / 1000
+    ) * model.output_price_per_1k
     return round(cost, 6)
 
 
@@ -45,14 +44,20 @@ async def _call_with_retries(coro_factory, model_id: str) -> object:
         except (httpx.TimeoutException, httpx.ConnectError, httpx.RemoteProtocolError) as e:
             last_error = e
             if attempt < _MAX_RETRIES - 1:
-                wait = _BACKOFF_FACTOR ** attempt
+                wait = _BACKOFF_FACTOR**attempt
                 logger.warning(
                     "Provider call failed for %s (attempt %d/%d): %s. Retrying in %.1fs",
-                    model_id, attempt + 1, _MAX_RETRIES, e, wait,
+                    model_id,
+                    attempt + 1,
+                    _MAX_RETRIES,
+                    e,
+                    wait,
                 )
                 await asyncio.sleep(wait)
             else:
-                logger.error("Provider call failed for %s after %d attempts", model_id, _MAX_RETRIES)
+                logger.error(
+                    "Provider call failed for %s after %d attempts", model_id, _MAX_RETRIES
+                )
     raise last_error  # type: ignore
 
 
@@ -150,4 +155,6 @@ async def send_request(prompt: str, model: ModelConfig) -> LLMResponse:
     elif model.provider == "ollama":
         return await _call_ollama(prompt, model)
     else:
-        raise ValueError(f"Unsupported provider: {model.provider}. Supported: openai, anthropic, ollama")
+        raise ValueError(
+            f"Unsupported provider: {model.provider}. Supported: openai, anthropic, ollama"
+        )

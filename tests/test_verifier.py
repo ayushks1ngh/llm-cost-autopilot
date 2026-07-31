@@ -10,6 +10,7 @@ def test_verifier_initialization() -> None:
 
 def test_verifier_judge_prompt_format() -> None:
     from costautopilot.quality.verifier import JUDGE_PROMPT
+
     formatted = JUDGE_PROMPT.format(
         task_description="test task",
         original_response="original text",

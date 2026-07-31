@@ -30,9 +30,7 @@ class ComplexityClassifier:
         self._trained = False
         self._classes: list[int] = []
 
-    def train(
-        self, prompts: list[str], labels: list[int]
-    ) -> dict[str, float]:
+    def train(self, prompts: list[str], labels: list[int]) -> dict[str, float]:
         X = np.array([feature_vector(p) for p in prompts])
         y = np.array(labels)
         self._classes = sorted(set(y))
@@ -106,11 +104,14 @@ class ComplexityClassifier:
     def save(self, path: Path = MODEL_PATH) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "wb") as f:
-            pickle.dump({
-                "model": self._model,
-                "model_type": self.model_type,
-                "classes": self._classes,
-            }, f)
+            pickle.dump(
+                {
+                    "model": self._model,
+                    "model_type": self.model_type,
+                    "classes": self._classes,
+                },
+                f,
+            )
         logger.info("Classifier saved to %s", path)
 
     def load(self, path: Path = MODEL_PATH) -> None:
@@ -131,5 +132,7 @@ class ComplexityClassifier:
         if hasattr(self._model, "feature_importances_"):
             return dict(zip(FEATURE_NAMES, self._model.feature_importances_, strict=False))
         if hasattr(self._model, "coef_"):
-            return dict(zip(FEATURE_NAMES, np.abs(self._model.coef_).mean(axis=0).tolist(), strict=False))
+            return dict(
+                zip(FEATURE_NAMES, np.abs(self._model.coef_).mean(axis=0).tolist(), strict=False)
+            )
         return None

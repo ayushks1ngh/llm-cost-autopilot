@@ -2,17 +2,42 @@ import math
 import re
 
 INSTRUCTION_KEYWORDS = [
-    "analyze", "compare", "contrast", "evaluate", "explain", "describe",
-    "summarize", "classify", "categorize", "extract", "parse", "format",
-    "rewrite", "translate", "generate", "create", "write", "draft",
-    "brainstorm", "reason", "think step by step", "calculate", "solve",
-    "debug", "refactor", "optimize", "review", "critique", "judge",
+    "analyze",
+    "compare",
+    "contrast",
+    "evaluate",
+    "explain",
+    "describe",
+    "summarize",
+    "classify",
+    "categorize",
+    "extract",
+    "parse",
+    "format",
+    "rewrite",
+    "translate",
+    "generate",
+    "create",
+    "write",
+    "draft",
+    "brainstorm",
+    "reason",
+    "think step by step",
+    "calculate",
+    "solve",
+    "debug",
+    "refactor",
+    "optimize",
+    "review",
+    "critique",
+    "judge",
 ]
 
 
 def extract_token_count(text: str) -> int:
     try:
         import tiktoken
+
         enc = tiktoken.get_encoding("cl100k_base")
         return len(enc.encode(text))
     except Exception:

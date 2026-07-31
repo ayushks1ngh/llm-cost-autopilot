@@ -21,4 +21,6 @@ def test_generate_synthetic_prompts_distribution() -> None:
 def test_prompt_formatting() -> None:
     prompts = generate_synthetic_prompts(10)
     for prompt, label in prompts:
-        assert "{text}" not in prompt, f"Unformatted placeholder in tier {label} prompt: {prompt[:50]}"
+        assert "{text}" not in prompt, (
+            f"Unformatted placeholder in tier {label} prompt: {prompt[:50]}"
+        )
