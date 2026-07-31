@@ -92,4 +92,4 @@ Tier-to-model mappings live in a YAML file that can be updated at runtime via AP
 
 - [Dashboard Screenshot](link-to-screenshot)
 - [Load Test Results](link-to-results)
-- [GitHub Repository](https://github.com/your-repo/llm-cost-autopilot)
+- [GitHub Repository](https://github.com/ayushks1ngh/llm-cost-autopilot)
