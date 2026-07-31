@@ -39,6 +39,9 @@ dev = [
     "httpx>=0.27",
 ]
 
+[project.scripts]
+costautopilot = "costautopilot.cli:app"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["costautopilot*"]
