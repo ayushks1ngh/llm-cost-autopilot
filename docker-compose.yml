@@ -10,9 +10,23 @@ services:
     environment:
       - AUTOPILOT_DB_PATH=/data/usage.db
       - AUTOPILOT_LOG_LEVEL=INFO
+      - AUTOPILOT_LOG_JSON=true
+      - AUTOPILOT_VERIFY_ASYNC=true
+      - AUTOPILOT_DEMO_MODE=${AUTOPILOT_DEMO_MODE:-false}
+      - AUTOPILOT_API_KEY=${AUTOPILOT_API_KEY:-}
+      - AUTOPILOT_RATE_LIMIT=120/minute
+      - AUTOPILOT_DAILY_BUDGET=${AUTOPILOT_DAILY_BUDGET:-0}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
     volumes:
       - ./data:/data
       - ./configs:/app/configs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; r = httpx.get('http://localhost:8000/v1/health'); r.raise_for_status()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     restart: unless-stopped
 
   worker:
@@ -20,10 +34,13 @@ services:
       context: .
       dockerfile: Dockerfile.worker
     depends_on:
-      - api
+      api:
+        condition: service_healthy
     environment:
       - AUTOPILOT_DB_PATH=/data/usage.db
       - AUTOPILOT_LOG_LEVEL=INFO
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
     volumes:
       - ./data:/data
       - ./configs:/app/configs
@@ -36,9 +53,16 @@ services:
     ports:
       - "8501:8501"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
     environment:
       - AUTOPILOT_DB_PATH=/data/usage.db
     volumes:
       - ./data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     restart: unless-stopped
